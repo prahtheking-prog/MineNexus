@@ -1,0 +1,59 @@
+# MineNexus AI
+
+AI-Powered Real-Time Mine Safety System
+**Team NEXORA**, KPR Institute of Engineering and Technology | Theme: Industrial Automation
+
+> Prototype for demonstration only. It is not mine-certified safety equipment and must not be used in an explosive or hazardous atmosphere.
+
+## Overview
+
+An ESP32 reads temperature/humidity and vibration sensors, raises local LED and buzzer alerts, and serves data over Wi-Fi to a browser dashboard.
+
+## Status
+
+| Feature | Status |
+|---|---|
+| Temperature and vibration monitoring | Working |
+| LED and buzzer alerts | Working |
+| Wi-Fi dashboard (charts, event timeline, CSV export) | Working |
+| Gas and flame sensing | Next integration |
+| AI risk prediction | Proposed |
+| Worker tracking | Proposed |
+| Dynamic rescue routing | Proposed |
+
+## Wiring
+
+| Component | ESP32 pin |
+|---|---|
+| DHT11 | GPIO 4 |
+| SW420 vibration sensor | GPIO 27 |
+| Buzzer | GPIO 25 |
+| Vibration LED | GPIO 26 |
+| Temperature LED | GPIO 33 |
+
+Use suitable current-limiting resistors with the LEDs.
+
+## Alert logic
+
+| Condition | Response |
+|---|---|
+| 35.0 °C or below, no vibration | Normal |
+| Above 35.0 °C | Temperature LED and continuous buzzer |
+| Vibration detected | Vibration LED and continuous buzzer |
+| Both | Both LEDs, buzzer pulses every 100 ms |
+
+The 35.0 °C threshold is a demonstration setting, not a statutory limit.
+
+## Data API
+
+The dashboard polls `/api/data` on the ESP32 every 2 seconds.
+
+## Test results
+
+- Vibration alert response time: 110 ms
+- Vibration events in the session: 26
+- Dashboard polls: 3,487 successful, 124 errors (about 96.6% success)
+
+## Documentation
+
+See [the project report](MineNexus_AI_Expanded_Project_Report_Final-compressed.pdf).
